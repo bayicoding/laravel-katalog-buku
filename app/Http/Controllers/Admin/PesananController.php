@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\StatusPesanan;
 use App\Http\Controllers\Controller;
+use App\Mail\PesananDikirim;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class PesananController extends Controller
 {
@@ -33,6 +35,10 @@ class PesananController extends Controller
 
         if (! $ke || ! $pesanan->ubahStatus($dari, $ke)) {
             return back()->with('gagal', 'Status pesanan ini sudah berubah. Periksa lagi.');
+        }
+
+        if ($ke === StatusPesanan::Dikirim) {
+            Mail::to($pesanan->user)->send(new PesananDikirim($pesanan));
         }
 
         return back()->with('sukses', "{$pesanan->nomor} sekarang: {$ke->label()}.");
