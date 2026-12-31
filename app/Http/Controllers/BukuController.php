@@ -23,11 +23,11 @@ class BukuController extends Controller
             default => ['id', 'desc'],
         };
 
-        $daftarBuku = Buku::with('kategori')
+        $daftarBuku = Buku::with(['kategori', 'penulis'])
             ->when($kata, function ($query) use ($kata) {
                 $query->where(function ($query) use ($kata) {
                     $query->where('judul', 'like', "%{$kata}%")
-                        ->orWhere('penulis', 'like', "%{$kata}%");
+                        ->orWhereHas('penulis', fn ($query) => $query->where('nama', 'like', "%{$kata}%"));
                 });
             })
             ->when($kategori, fn ($query) => $query->where('kategori_id', $kategori))
@@ -54,13 +54,14 @@ class BukuController extends Controller
     #[Authorize('create', Buku::class)]
     public function store(BukuRequest $request)
     {
-        $data = $request->validated();
+        $data = $request->safe()->except('penulis');
 
         if ($request->hasFile('sampul')) {
             $data['sampul'] = $request->file('sampul')->store('sampul', 'public');
         }
 
-        Buku::create($data);
+        $buku = Buku::create($data);
+        $buku->simpanPenulis($request->daftarPenulis());
 
         return redirect()->route('buku.index')->with('sukses', 'Buku berhasil ditambahkan.');
     }
@@ -82,7 +83,7 @@ class BukuController extends Controller
     #[Authorize('update', 'buku')]
     public function update(BukuRequest $request, Buku $buku)
     {
-        $data = $request->validated();
+        $data = $request->safe()->except('penulis');
         $sampulLama = $buku->sampul;
 
         if ($request->hasFile('sampul')) {
@@ -90,6 +91,7 @@ class BukuController extends Controller
         }
 
         $buku->update($data);
+        $buku->simpanPenulis($request->daftarPenulis());
 
         if ($request->hasFile('sampul') && $sampulLama) {
             Storage::disk('public')->delete($sampulLama);

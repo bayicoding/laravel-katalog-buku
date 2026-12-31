@@ -19,7 +19,8 @@
     </div>
     <div class="col-md-6 mb-3">
         <label for="penulis" class="form-label">Penulis</label>
-        <input type="text" id="penulis" name="penulis" value="{{ old('penulis', $buku->penulis) }}" class="form-control @error('penulis') is-invalid @enderror">
+        <input type="text" id="penulis" name="penulis" value="{{ old('penulis', $buku->penulis->pluck('nama')->join(', ')) }}" class="form-control @error('penulis') is-invalid @enderror">
+        <div class="form-text">Lebih dari satu? Pisahkan dengan koma.</div>
         @error('penulis') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
     <div class="col-md-6 mb-3">

@@ -59,7 +59,7 @@
                             </td>
                             <td>
                                 <strong>{{ $buku->judul }}</strong><br>
-                                <small class="text-secondary">{{ $buku->penulis }}, {{ $buku->tahun_terbit }}</small>
+                                <small class="text-secondary">{{ $buku->penulis->pluck('nama')->join(', ') }}, {{ $buku->tahun_terbit }}</small>
                             </td>
                             <td><span class="badge text-bg-info">{{ $buku->kategori->nama }}</span></td>
                             <td>Rp{{ number_format($buku->harga, 0, ',', '.') }}</td>

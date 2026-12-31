@@ -28,13 +28,16 @@ class BukuSeeder extends Seeder
         ];
 
         foreach ($daftar as [$judul, $kategori, $penulis, $tahun, $harga]) {
-            Buku::firstOrCreate(['judul' => $judul], [
+            $buku = Buku::firstOrCreate(['judul' => $judul], [
                 'kategori_id' => Kategori::where('nama', $kategori)->value('id'),
-                'penulis' => $penulis,
                 'tahun_terbit' => $tahun,
                 'harga' => $harga,
                 'deskripsi' => "Buku contoh berjudul $judul.",
             ]);
+
+            if ($buku->wasRecentlyCreated) {
+                $buku->simpanPenulis([$penulis]);
+            }
         }
     }
 }

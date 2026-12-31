@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 
 class BukuRequest extends FormRequest
 {
@@ -16,12 +17,32 @@ class BukuRequest extends FormRequest
         return [
             'judul' => ['required', 'max:150'],
             'kategori_id' => ['required', 'exists:kategori,id'],
-            'penulis' => ['required', 'max:100'],
+            'penulis' => ['bail', 'required', 'string', 'max:500', function ($attribute, $value, $fail) {
+                $daftarNama = $this->daftarPenulis();
+
+                if ($daftarNama === []) {
+                    $fail('Tulis minimal satu nama penulis.');
+                }
+
+                if (collect($daftarNama)->contains(fn ($nama) => mb_strlen($nama) > 100)) {
+                    $fail('Satu nama penulis maksimal 100 karakter.');
+                }
+            }],
             'tahun_terbit' => ['required', 'integer', 'between:1901,'.date('Y')],
             'harga' => ['required', 'integer', 'between:0,10000000'],
             'sampul' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'deskripsi' => ['required', 'max:5000'],
         ];
+    }
+
+    public function daftarPenulis(): array
+    {
+        return Str::of($this->input('penulis'))
+            ->explode(',')
+            ->map(fn ($nama) => trim($nama))
+            ->filter()
+            ->values()
+            ->all();
     }
 
     public function messages(): array
