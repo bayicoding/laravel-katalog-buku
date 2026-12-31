@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\StatusPesanan;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
@@ -19,5 +20,15 @@ class PesananController extends Controller
     public function show(Pesanan $pesanan)
     {
         return view('pesanan.show', ['pesanan' => $pesanan->load('items')]);
+    }
+
+    #[Authorize('batalkan', 'pesanan')]
+    public function batalkan(Pesanan $pesanan)
+    {
+        if (! $pesanan->ubahStatus(StatusPesanan::Menunggu, StatusPesanan::Batal)) {
+            return back()->with('gagal', 'Status pesanan ini sudah berubah.');
+        }
+
+        return back()->with('sukses', 'Pesanan dibatalkan. Stok buku sudah dikembalikan.');
     }
 }

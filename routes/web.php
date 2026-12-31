@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PesananController as AdminPesananController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
@@ -37,11 +38,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');
+    Route::put('/pesanan/{pesanan}/batalkan', [PesananController::class, 'batalkan'])->name('pesanan.batalkan');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::resource('kategori', KategoriController::class)->except('show');
+
+    Route::get('/admin/pesanan', [AdminPesananController::class, 'index'])->name('admin.pesanan.index');
+    Route::put('/admin/pesanan/{pesanan}', [AdminPesananController::class, 'update'])->name('admin.pesanan.update');
 });
 
 Route::resource('buku', BukuController::class)->only(['index', 'show']);

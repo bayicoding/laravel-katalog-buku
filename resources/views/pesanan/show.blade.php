@@ -48,6 +48,32 @@
                 <p class="mb-1">{!! nl2br(e($pesanan->alamat)) !!}</p>
                 <p class="text-secondary mb-0">Dipesan {{ $pesanan->created_at->translatedFormat('j F Y, H:i') }}</p>
             </div>
+
+            @if ($pesanan->status === App\Enums\StatusPesanan::Menunggu)
+                <div class="card card-body shadow-sm mt-3">
+                    <h2 class="h5">Pembayaran</h2>
+                    <p class="mb-0">Transfer <strong>Rp{{ number_format($pesanan->total, 0, ',', '.') }}</strong> ke Bank Contoh 000-111-222, lalu tulis <strong>{{ $pesanan->nomor }}</strong> di catatan transfer.</p>
+                </div>
+            @endif
+
+            <div class="d-grid gap-2 mt-3">
+                @if (auth()->user()->adalahAdmin() && $pesanan->status->berikutnya())
+                    <form action="{{ route('admin.pesanan.update', $pesanan) }}" method="POST" class="d-grid">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" name="dari" value="{{ $pesanan->status->value }}">
+                        <button type="submit" class="btn btn-primary">Tandai: {{ $pesanan->status->berikutnya()->label() }}</button>
+                    </form>
+                @endif
+
+                @can('batalkan', $pesanan)
+                    <form action="{{ route('pesanan.batalkan', $pesanan) }}" method="POST" class="d-grid" onsubmit="return confirm('Batalkan pesanan ini?')">
+                        @csrf
+                        @method('PUT')
+                        <button type="submit" class="btn btn-outline-danger">Batalkan pesanan</button>
+                    </form>
+                @endcan
+            </div>
         </div>
     </div>
 @endsection

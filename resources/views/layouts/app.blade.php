@@ -25,6 +25,7 @@
                         @if (auth()->user()->adalahAdmin())
                             <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('admin.pesanan.index') }}">Kelola Pesanan</a></li>
                         @endif
                         <li class="nav-item"><a class="nav-link" href="{{ route('keranjang.index') }}">Keranjang <span class="badge text-bg-warning">{{ auth()->user()->keranjang()->sum('jumlah') }}</span></a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('pesanan.index') }}">Pesanan Saya</a></li>
