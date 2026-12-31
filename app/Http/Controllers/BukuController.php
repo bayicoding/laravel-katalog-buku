@@ -7,6 +7,7 @@ use App\Models\Buku;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class BukuController extends Controller
@@ -60,8 +61,10 @@ class BukuController extends Controller
             $data['sampul'] = $request->file('sampul')->store('sampul', 'public');
         }
 
-        $buku = Buku::create($data);
-        $buku->simpanPenulis($request->daftarPenulis());
+        DB::transaction(function () use ($data, $request) {
+            $buku = Buku::create($data);
+            $buku->simpanPenulis($request->daftarPenulis());
+        });
 
         return redirect()->route('buku.index')->with('sukses', 'Buku berhasil ditambahkan.');
     }
@@ -90,8 +93,10 @@ class BukuController extends Controller
             $data['sampul'] = $request->file('sampul')->store('sampul', 'public');
         }
 
-        $buku->update($data);
-        $buku->simpanPenulis($request->daftarPenulis());
+        DB::transaction(function () use ($buku, $data, $request) {
+            $buku->update($data);
+            $buku->simpanPenulis($request->daftarPenulis());
+        });
 
         if ($request->hasFile('sampul') && $sampulLama) {
             Storage::disk('public')->delete($sampulLama);
