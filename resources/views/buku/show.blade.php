@@ -17,6 +17,7 @@
                 <h1 class="h2">{{ $buku->judul }}</h1>
                 <p class="text-secondary">{{ $buku->penulis->pluck('nama')->join(', ', ' dan ') }}, terbit tahun {{ $buku->tahun_terbit }}</p>
                 <p class="fs-4 fw-bold text-primary">Rp{{ number_format($buku->harga, 0, ',', '.') }}</p>
+                <p>Stok: <strong>{{ $buku->stok > 0 ? $buku->stok : 'Habis' }}</strong></p>
                 <p>{!! nl2br(e($buku->deskripsi)) !!}</p>
                 <a href="{{ route('buku.index') }}" class="btn btn-outline-secondary">Kembali</a>
                 @can('update', $buku)

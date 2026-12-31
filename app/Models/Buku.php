@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Table('buku')]
-#[Fillable(['kategori_id', 'judul', 'tahun_terbit', 'harga', 'sampul', 'deskripsi'])]
+#[Fillable(['kategori_id', 'judul', 'tahun_terbit', 'harga', 'stok', 'sampul', 'deskripsi'])]
 class Buku extends Model
 {
     public function kategori(): BelongsTo

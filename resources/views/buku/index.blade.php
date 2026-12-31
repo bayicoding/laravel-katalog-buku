@@ -44,6 +44,7 @@
                         <th>Judul</th>
                         <th>Kategori</th>
                         <th>Harga</th>
+                        <th>Stok</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -64,6 +65,13 @@
                             <td><span class="badge text-bg-info">{{ $buku->kategori->nama }}</span></td>
                             <td>Rp{{ number_format($buku->harga, 0, ',', '.') }}</td>
                             <td>
+                                @if ($buku->stok > 0)
+                                    {{ $buku->stok }}
+                                @else
+                                    <span class="badge text-bg-secondary">Habis</span>
+                                @endif
+                            </td>
+                            <td>
                                 <a href="{{ route('buku.show', $buku) }}" class="btn btn-sm btn-outline-primary">Detail</a>
                                 @can('update', $buku)
                                     <a href="{{ route('buku.edit', $buku) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
@@ -75,7 +83,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center text-secondary py-5">Tidak ada buku yang cocok.</td>
+                            <td colspan="6" class="text-center text-secondary py-5">Tidak ada buku yang cocok.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -30,6 +30,7 @@ class BukuRequest extends FormRequest
             }],
             'tahun_terbit' => ['required', 'integer', 'between:1901,'.date('Y')],
             'harga' => ['required', 'integer', 'between:0,10000000'],
+            'stok' => ['required', 'integer', 'between:0,100000'],
             'sampul' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'deskripsi' => ['required', 'max:5000'],
         ];

@@ -33,6 +33,11 @@
         <input type="number" id="harga" name="harga" value="{{ old('harga', $buku->harga) }}" class="form-control @error('harga') is-invalid @enderror">
         @error('harga') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
+    <div class="col-md-6 mb-3">
+        <label for="stok" class="form-label">Stok</label>
+        <input type="number" id="stok" name="stok" min="0" value="{{ old('stok', $buku->stok) }}" class="form-control @error('stok') is-invalid @enderror">
+        @error('stok') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
 </div>
 
 <div class="mb-3">
