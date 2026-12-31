@@ -14,6 +14,21 @@
         <div class="col-md">
             <input type="search" name="kata" value="{{ request('kata') }}" placeholder="Cari judul atau penulis" aria-label="Kata pencarian" class="form-control">
         </div>
+        <div class="col-md-3">
+            <select name="kategori" aria-label="Kategori" class="form-select">
+                <option value="">Semua kategori</option>
+                @foreach ($daftarKategori as $kategori)
+                    <option value="{{ $kategori->id }}" @selected(request('kategori') == $kategori->id)>{{ $kategori->nama }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="urut" aria-label="Urutan" class="form-select">
+                @foreach (['terbaru' => 'Terbaru', 'judul' => 'Judul A-Z', 'termurah' => 'Termurah', 'termahal' => 'Termahal'] as $nilai => $teks)
+                    <option value="{{ $nilai }}" @selected(request('urut') === $nilai)>{{ $teks }}</option>
+                @endforeach
+            </select>
+        </div>
         <div class="col-md-auto">
             <button type="submit" class="btn btn-primary">Cari</button>
             <a href="{{ route('buku.index') }}" class="btn btn-outline-secondary">Reset</a>

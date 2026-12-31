@@ -14,6 +14,14 @@ class BukuController extends Controller
     public function index(Request $request)
     {
         $kata = $request->query('kata');
+        $kategori = $request->query('kategori');
+
+        [$kolom, $arah] = match ($request->query('urut')) {
+            'judul' => ['judul', 'asc'],
+            'termurah' => ['harga', 'asc'],
+            'termahal' => ['harga', 'desc'],
+            default => ['id', 'desc'],
+        };
 
         $daftarBuku = Buku::with('kategori')
             ->when($kata, function ($query) use ($kata) {
@@ -22,11 +30,16 @@ class BukuController extends Controller
                         ->orWhere('penulis', 'like', "%{$kata}%");
                 });
             })
-            ->latest('id')
+            ->when($kategori, fn ($query) => $query->where('kategori_id', $kategori))
+            ->orderBy($kolom, $arah)
+            ->orderBy('id')
             ->paginate(5)
             ->withQueryString();
 
-        return view('buku.index', ['daftarBuku' => $daftarBuku]);
+        return view('buku.index', [
+            'daftarBuku' => $daftarBuku,
+            'daftarKategori' => Kategori::orderBy('nama')->get(),
+        ]);
     }
 
     #[Authorize('create', Buku::class)]
