@@ -20,6 +20,7 @@
         </div>
         <div class="col-sm-auto">
             <button type="submit" class="btn btn-primary">Tampilkan</button>
+            <a href="{{ route('laporan.excel', ['dari' => $dari->format('Y-m-d'), 'sampai' => $sampai->format('Y-m-d')]) }}" class="btn btn-outline-success">Unduh Excel</a>
         </div>
     </form>
 

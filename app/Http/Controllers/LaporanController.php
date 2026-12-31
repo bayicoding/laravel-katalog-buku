@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\PenjualanExport;
 use App\Http\Requests\LaporanRequest;
 use App\Models\ItemPesanan;
 use App\Models\Pesanan;
 use Illuminate\Support\Carbon;
+use Maatwebsite\Excel\Facades\Excel;
 
 class LaporanController extends Controller
 {
@@ -36,6 +38,17 @@ class LaporanController extends Controller
             'omzet' => array_values($perBulan),
             'terlaris' => $terlaris->take(5),
         ]);
+    }
+
+    public function excel(LaporanRequest $request)
+    {
+        $dari = $request->dari();
+        $sampai = $request->sampai();
+
+        return Excel::download(
+            new PenjualanExport($dari, $sampai),
+            "penjualan-{$dari->format('Y-m-d')}-sampai-{$sampai->format('Y-m-d')}.xlsx",
+        );
     }
 
     private function omzetPerBulan($pesanan, Carbon $dari, Carbon $sampai): array

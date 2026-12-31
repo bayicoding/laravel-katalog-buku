@@ -64,6 +64,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::put('/admin/pesanan/{pesanan}', [AdminPesananController::class, 'update'])->name('admin.pesanan.update');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
 });
 
 Route::resource('buku', BukuController::class)->only(['index', 'show']);
