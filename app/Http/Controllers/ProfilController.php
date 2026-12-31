@@ -29,7 +29,18 @@ class ProfilController extends Controller
             'name' => 'nama',
         ]);
 
-        $user->update($data);
+        $user->fill($data);
+        $emailBerubah = $user->isDirty('email');
+
+        if ($emailBerubah) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        if ($emailBerubah) {
+            $user->sendEmailVerificationNotification();
+        }
 
         return back()->with('sukses', 'Profil berhasil diperbarui.');
     }

@@ -16,6 +16,7 @@ class AdminSeeder extends Seeder
         );
 
         $admin->peran = Peran::Admin;
+        $admin->email_verified_at ??= now();
         $admin->save();
     }
 }

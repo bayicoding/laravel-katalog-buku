@@ -11,6 +11,7 @@ use App\Http\Controllers\LupaPasswordController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\VerifikasiEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/buku');
@@ -39,8 +40,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/keranjang/{buku}', [KeranjangController::class, 'update'])->name('keranjang.update');
     Route::delete('/keranjang/{buku}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
 
-    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
-    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::middleware('verified')->group(function () {
+        Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    });
+
+    Route::get('/verifikasi-email', [VerifikasiEmailController::class, 'create'])->name('verification.notice');
+    Route::post('/verifikasi-email', [VerifikasiEmailController::class, 'store'])->middleware('throttle:5,1')->name('verification.send');
+    Route::get('/verifikasi-email/{id}/{hash}', [VerifikasiEmailController::class, 'update'])->middleware('signed')->name('verification.verify');
 
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');

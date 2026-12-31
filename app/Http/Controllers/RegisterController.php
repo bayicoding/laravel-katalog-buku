@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
@@ -32,6 +33,7 @@ class RegisterController extends Controller
         ]);
 
         $user = User::create($data);
+        event(new Registered($user));
 
         Auth::login($user);
         $request->session()->regenerate();
