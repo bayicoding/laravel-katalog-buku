@@ -1,20 +1,25 @@
 # Katalog Buku
 
-Aplikasi CRUD katalog buku dengan Laravel 13, MySQL, dan Bootstrap 5. Ini project studi kasus dari buku **Laravel Level 1: Merangkak** oleh Bayi Coding.
+Aplikasi katalog buku dengan login, peran admin, dan dashboard. Dibuat dengan Laravel 13, MySQL, dan Bootstrap 5. Ini project studi kasus dari seri buku **Laravel** oleh Bayi Coding, sampai **Level 2: Berjalan**.
 
 ![Daftar buku](docs/daftar-buku.png)
 
 ## Fitur
 
+- Daftar akun, login, logout, profil, dan ganti password
+- Peran admin dan pengunjung: hanya admin yang bisa mengubah data
+- Pencarian, filter kategori, dan pengurutan buku
+- Satu buku bisa punya banyak penulis
+- CRUD kategori, dan dashboard dengan grafik
 - Menampilkan daftar buku dengan nomor halaman
 - Menambah, melihat, mengedit, dan menghapus buku
 - Mengunggah gambar sampul
 - Kategori buku dengan relasi One to Many
 - Validasi isian dengan pesan berbahasa Indonesia
 
-| Detail buku | Validasi |
+| Dashboard | Detail buku |
 | --- | --- |
-| ![Detail buku](docs/detail-buku.png) | ![Validasi](docs/validasi.png) |
+| ![Dashboard](docs/dashboard.png) | ![Detail buku](docs/detail-buku.png) |
 
 ## Yang dibutuhkan
 
@@ -41,11 +46,10 @@ Aplikasi CRUD katalog buku dengan Laravel 13, MySQL, dan Bootstrap 5. Ini projec
 
 3. Buat database `katalog_buku` di phpMyAdmin. Sesuaikan bagian `DB_` di `.env`. Bawaan MAMP memakai port `8889` dengan username dan password `root`.
 
-4. Buat tabel, isi kategori, dan hubungkan folder gambar:
+4. Buat tabel, isi data contoh, dan hubungkan folder gambar:
 
    ```bash
-   php artisan migrate
-   php artisan db:seed --class=KategoriSeeder
+   php artisan migrate --seed
    php artisan storage:link
    ```
 
@@ -55,10 +59,21 @@ Aplikasi CRUD katalog buku dengan Laravel 13, MySQL, dan Bootstrap 5. Ini projec
    php artisan serve
    ```
 
+## Akun admin contoh
+
+Email `admin@example.com`, password `rahasia123`. Ganti passwordnya di halaman Profil sebelum aplikasi dibuka orang lain.
+
+## Menjalankan tes
+
+```bash
+php artisan test
+```
+
 ## Versi per level
 
 | Tag | Buku |
 | --- | --- |
 | `level-1` | Laravel Level 1: Merangkak |
+| `level-2` | Laravel Level 2: Berjalan |
 
-> Aplikasi ini dibuat untuk belajar dan belum punya login. Siapa pun yang membukanya bisa mengubah data, jadi jangan dipasang di internet apa adanya.
+> Aplikasi ini dibuat untuk belajar. Fitur lupa password dan verifikasi email belum ada.
