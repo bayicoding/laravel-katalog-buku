@@ -22,6 +22,12 @@ class PesananController extends Controller
         return view('pesanan.show', ['pesanan' => $pesanan->load('items')]);
     }
 
+    #[Authorize('view', 'pesanan')]
+    public function invoice(Pesanan $pesanan)
+    {
+        return $pesanan->invoice()->stream("invoice-{$pesanan->nomor}.pdf");
+    }
+
     #[Authorize('batalkan', 'pesanan')]
     public function batalkan(Pesanan $pesanan)
     {

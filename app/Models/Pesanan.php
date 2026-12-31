@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\StatusPesanan;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Barryvdh\DomPDF\PDF as DokumenPdf;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -39,6 +41,11 @@ class Pesanan extends Model
     public function items(): HasMany
     {
         return $this->hasMany(ItemPesanan::class);
+    }
+
+    public function invoice(): DokumenPdf
+    {
+        return Pdf::loadView('pdf.invoice', ['pesanan' => $this])->setPaper('a4');
     }
 
     public function ubahStatus(StatusPesanan $dari, StatusPesanan $ke): bool

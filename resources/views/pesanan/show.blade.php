@@ -57,6 +57,8 @@
             @endif
 
             <div class="d-grid gap-2 mt-3">
+                <a href="{{ route('pesanan.invoice', $pesanan) }}" target="_blank" class="btn btn-outline-primary">Invoice PDF</a>
+
                 @if (auth()->user()->adalahAdmin() && $pesanan->status->berikutnya())
                     <form action="{{ route('admin.pesanan.update', $pesanan) }}" method="POST" class="d-grid">
                         @csrf
