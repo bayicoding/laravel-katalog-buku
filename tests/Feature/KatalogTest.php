@@ -37,6 +37,7 @@ class KatalogTest extends TestCase
             'penulis' => 'Sari Wulandari, Penulis Baru',
             'tahun_terbit' => 2025,
             'harga' => 50000,
+            'stok' => 5,
             'deskripsi' => 'Uji.',
             ...$ubah,
         ];

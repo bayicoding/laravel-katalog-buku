@@ -11,6 +11,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminSeeder::class,
             BukuSeeder::class,
+            StokSeeder::class,
+            PesananContohSeeder::class,
         ]);
     }
 }
