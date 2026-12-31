@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Actions\BuatPesanan;
 use App\Http\Requests\CheckoutRequest;
+use App\Mail\PesananDibuat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class CheckoutController extends Controller
 {
@@ -25,6 +27,8 @@ class CheckoutController extends Controller
     public function store(CheckoutRequest $request, BuatPesanan $buatPesanan)
     {
         $pesanan = $buatPesanan->jalankan($request->user(), $request->validated());
+
+        Mail::to($request->user())->send(new PesananDibuat($pesanan));
 
         return redirect()->route('pesanan.show', $pesanan)->with('sukses', 'Pesanan berhasil dibuat.');
     }
