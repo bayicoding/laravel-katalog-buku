@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::resource('buku', BukuController::class)->except(['index', 'show']);
+});
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('kategori', KategoriController::class)->except('show');
 });
 
 Route::resource('buku', BukuController::class)->only(['index', 'show']);

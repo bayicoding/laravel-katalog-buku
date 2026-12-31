@@ -22,6 +22,9 @@
                     @endguest
 
                     @auth
+                        @if (auth()->user()->adalahAdmin())
+                            <li class="nav-item"><a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a></li>
+                        @endif
                         <li class="nav-item"><span class="navbar-text me-md-3">Halo, {{ auth()->user()->name }}</span></li>
                         <li class="nav-item">
                             <form action="{{ route('logout') }}" method="POST">
@@ -38,6 +41,10 @@
     <main class="container pb-5">
         @if (session('sukses'))
             <div class="alert alert-success" role="alert">{{ session('sukses') }}</div>
+        @endif
+
+        @if (session('gagal'))
+            <div class="alert alert-danger" role="alert">{{ session('gagal') }}</div>
         @endif
 
         @yield('isi')
