@@ -1,0 +1,80 @@
+@extends('layouts.app')
+
+@section('judul', 'Daftar Buku')
+
+@section('isi')
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Daftar Buku</h1>
+        <a href="{{ route('buku.create') }}" class="btn btn-primary">Tambah Buku</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Sampul</th>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($daftarBuku as $buku)
+                        <tr>
+                            <td>
+                                @if ($buku->sampul)
+                                    <img src="{{ asset('storage/'.$buku->sampul) }}" alt="Sampul {{ $buku->judul }}" width="50" class="rounded">
+                                @else
+                                    <span class="text-secondary">-</span>
+                                @endif
+                            </td>
+                            <td>
+                                <strong>{{ $buku->judul }}</strong><br>
+                                <small class="text-secondary">{{ $buku->penulis }}, {{ $buku->tahun_terbit }}</small>
+                            </td>
+                            <td><span class="badge text-bg-info">{{ $buku->kategori->nama }}</span></td>
+                            <td>Rp{{ number_format($buku->harga, 0, ',', '.') }}</td>
+                            <td>
+                                <a href="{{ route('buku.show', $buku) }}" class="btn btn-sm btn-outline-primary">Detail</a>
+                                <a href="{{ route('buku.edit', $buku) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#hapus-{{ $buku->id }}">Hapus</button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center text-secondary py-5">Belum ada buku. Yuk, tambahkan yang pertama!</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">{{ $daftarBuku->links() }}</div>
+
+    @foreach ($daftarBuku as $buku)
+        <div class="modal fade" id="hapus-{{ $buku->id }}" tabindex="-1" aria-labelledby="judul-hapus-{{ $buku->id }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="judul-hapus-{{ $buku->id }}">Hapus buku?</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <strong>{{ $buku->judul }}</strong> akan dihapus dan tidak bisa dikembalikan.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <form action="{{ route('buku.destroy', $buku) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger">Ya, hapus</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
+@endsection

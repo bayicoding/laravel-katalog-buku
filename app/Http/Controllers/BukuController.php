@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\BukuRequest;
+use App\Models\Buku;
+use App\Models\Kategori;
+use Illuminate\Support\Facades\Storage;
+
+class BukuController extends Controller
+{
+    public function index()
+    {
+        $daftarBuku = Buku::with('kategori')->latest('id')->paginate(5);
+
+        return view('buku.index', ['daftarBuku' => $daftarBuku]);
+    }
+
+    public function create()
+    {
+        return view('buku.create', [
+            'buku' => new Buku,
+            'daftarKategori' => Kategori::orderBy('nama')->get(),
+        ]);
+    }
+
+    public function store(BukuRequest $request)
+    {
+        $data = $request->validated();
+
+        if ($request->hasFile('sampul')) {
+            $data['sampul'] = $request->file('sampul')->store('sampul', 'public');
+        }
+
+        Buku::create($data);
+
+        return redirect()->route('buku.index')->with('sukses', 'Buku berhasil ditambahkan.');
+    }
+
+    public function show(Buku $buku)
+    {
+        return view('buku.show', ['buku' => $buku]);
+    }
+
+    public function edit(Buku $buku)
+    {
+        return view('buku.edit', [
+            'buku' => $buku,
+            'daftarKategori' => Kategori::orderBy('nama')->get(),
+        ]);
+    }
+
+    public function update(BukuRequest $request, Buku $buku)
+    {
+        $data = $request->validated();
+        $sampulLama = $buku->sampul;
+
+        if ($request->hasFile('sampul')) {
+            $data['sampul'] = $request->file('sampul')->store('sampul', 'public');
+        }
+
+        $buku->update($data);
+
+        if ($request->hasFile('sampul') && $sampulLama) {
+            Storage::disk('public')->delete($sampulLama);
+        }
+
+        return redirect()->route('buku.index')->with('sukses', 'Buku berhasil diperbarui.');
+    }
+
+    public function destroy(Buku $buku)
+    {
+        $buku->delete();
+
+        if ($buku->sampul) {
+            Storage::disk('public')->delete($buku->sampul);
+        }
+
+        return redirect()->route('buku.index')->with('sukses', 'Buku berhasil dihapus.');
+    }
+}
