@@ -3,6 +3,7 @@
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RegisterController;
@@ -23,6 +24,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
     Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->middleware('throttle:5,1')->name('profil.password');
     Route::resource('buku', BukuController::class)->except(['index', 'show']);
+
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang/{buku}', [KeranjangController::class, 'store'])->name('keranjang.store');
+    Route::put('/keranjang/{buku}', [KeranjangController::class, 'update'])->name('keranjang.update');
+    Route::delete('/keranjang/{buku}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
