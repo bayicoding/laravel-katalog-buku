@@ -26,7 +26,7 @@
                             <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a></li>
                         @endif
-                        <li class="nav-item"><span class="navbar-text me-md-3">Halo, {{ auth()->user()->name }}</span></li>
+                        <li class="nav-item"><a class="nav-link me-md-2" href="{{ route('profil.edit') }}">Halo, {{ auth()->user()->name }}</a></li>
                         <li class="nav-item">
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
