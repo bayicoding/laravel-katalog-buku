@@ -6,11 +6,14 @@ use App\Enums\StatusPesanan;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Barryvdh\DomPDF\PDF as DokumenPdf;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 #[Table('pesanan')]
@@ -31,6 +34,13 @@ class Pesanan extends Model
     protected function nomor(): Attribute
     {
         return Attribute::get(fn () => 'TB-'.str_pad($this->id, 5, '0', STR_PAD_LEFT));
+    }
+
+    #[Scope]
+    protected function terjual(Builder $query, Carbon $dari, Carbon $sampai): void
+    {
+        $query->whereIn('status', [StatusPesanan::Dibayar, StatusPesanan::Dikirim, StatusPesanan::Selesai])
+            ->whereBetween('created_at', [$dari->copy()->startOfDay(), $sampai->copy()->endOfDay()]);
     }
 
     public function user(): BelongsTo

@@ -6,6 +6,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\LupaPasswordController;
 use App\Http\Controllers\PesananController;
@@ -61,6 +62,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/admin/pesanan', [AdminPesananController::class, 'index'])->name('admin.pesanan.index');
     Route::put('/admin/pesanan/{pesanan}', [AdminPesananController::class, 'update'])->name('admin.pesanan.update');
+
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 });
 
 Route::resource('buku', BukuController::class)->only(['index', 'show']);
