@@ -23,6 +23,7 @@
 
                     @auth
                         @if (auth()->user()->adalahAdmin())
+                            <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a></li>
                         @endif
                         <li class="nav-item"><span class="navbar-text me-md-3">Halo, {{ auth()->user()->name }}</span></li>
@@ -51,5 +52,6 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('skrip')
 </body>
 </html>
