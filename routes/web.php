@@ -14,6 +14,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
 });
 
-Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::resource('buku', BukuController::class)->except(['index', 'show']);
+});
 
-Route::resource('buku', BukuController::class);
+Route::resource('buku', BukuController::class)->only(['index', 'show']);

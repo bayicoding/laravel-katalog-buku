@@ -19,7 +19,9 @@
                 <p class="fs-4 fw-bold text-primary">Rp{{ number_format($buku->harga, 0, ',', '.') }}</p>
                 <p>{!! nl2br(e($buku->deskripsi)) !!}</p>
                 <a href="{{ route('buku.index') }}" class="btn btn-outline-secondary">Kembali</a>
-                <a href="{{ route('buku.edit', $buku) }}" class="btn btn-primary">Edit</a>
+                @can('update', $buku)
+                    <a href="{{ route('buku.edit', $buku) }}" class="btn btn-primary">Edit</a>
+                @endcan
             </div>
         </div>
     </div>

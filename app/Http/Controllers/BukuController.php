@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\BukuRequest;
 use App\Models\Buku;
 use App\Models\Kategori;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Storage;
 
 class BukuController extends Controller
@@ -16,6 +17,7 @@ class BukuController extends Controller
         return view('buku.index', ['daftarBuku' => $daftarBuku]);
     }
 
+    #[Authorize('create', Buku::class)]
     public function create()
     {
         return view('buku.create', [
@@ -24,6 +26,7 @@ class BukuController extends Controller
         ]);
     }
 
+    #[Authorize('create', Buku::class)]
     public function store(BukuRequest $request)
     {
         $data = $request->validated();
@@ -42,6 +45,7 @@ class BukuController extends Controller
         return view('buku.show', ['buku' => $buku]);
     }
 
+    #[Authorize('update', 'buku')]
     public function edit(Buku $buku)
     {
         return view('buku.edit', [
@@ -50,6 +54,7 @@ class BukuController extends Controller
         ]);
     }
 
+    #[Authorize('update', 'buku')]
     public function update(BukuRequest $request, Buku $buku)
     {
         $data = $request->validated();
@@ -68,6 +73,7 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('sukses', 'Buku berhasil diperbarui.');
     }
 
+    #[Authorize('delete', 'buku')]
     public function destroy(Buku $buku)
     {
         $buku->delete();

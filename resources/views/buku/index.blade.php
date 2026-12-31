@@ -5,7 +5,9 @@
 @section('isi')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Daftar Buku</h1>
-        <a href="{{ route('buku.create') }}" class="btn btn-primary">Tambah Buku</a>
+        @can('create', App\Models\Buku::class)
+            <a href="{{ route('buku.create') }}" class="btn btn-primary">Tambah Buku</a>
+        @endcan
     </div>
 
     <div class="card shadow-sm">
@@ -38,8 +40,12 @@
                             <td>Rp{{ number_format($buku->harga, 0, ',', '.') }}</td>
                             <td>
                                 <a href="{{ route('buku.show', $buku) }}" class="btn btn-sm btn-outline-primary">Detail</a>
-                                <a href="{{ route('buku.edit', $buku) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
-                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#hapus-{{ $buku->id }}">Hapus</button>
+                                @can('update', $buku)
+                                    <a href="{{ route('buku.edit', $buku) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                @endcan
+                                @can('delete', $buku)
+                                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#hapus-{{ $buku->id }}">Hapus</button>
+                                @endcan
                             </td>
                         </tr>
                     @empty
@@ -55,26 +61,28 @@
     <div class="mt-3">{{ $daftarBuku->links() }}</div>
 
     @foreach ($daftarBuku as $buku)
-        <div class="modal fade" id="hapus-{{ $buku->id }}" tabindex="-1" aria-labelledby="judul-hapus-{{ $buku->id }}" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2 class="modal-title h5" id="judul-hapus-{{ $buku->id }}">Hapus buku?</h2>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                    </div>
-                    <div class="modal-body">
-                        <strong>{{ $buku->judul }}</strong> akan dihapus dan tidak bisa dikembalikan.
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <form action="{{ route('buku.destroy', $buku) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger">Ya, hapus</button>
-                        </form>
+        @can('delete', $buku)
+            <div class="modal fade" id="hapus-{{ $buku->id }}" tabindex="-1" aria-labelledby="judul-hapus-{{ $buku->id }}" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title h5" id="judul-hapus-{{ $buku->id }}">Hapus buku?</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
+                        <div class="modal-body">
+                            <strong>{{ $buku->judul }}</strong> akan dihapus dan tidak bisa dikembalikan.
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                            <form action="{{ route('buku.destroy', $buku) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger">Ya, hapus</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        @endcan
     @endforeach
 @endsection
