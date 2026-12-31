@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LupaPasswordController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RegisterController;
@@ -19,6 +20,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisterController::class, 'store']);
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
+
+    Route::get('/lupa-password', [LupaPasswordController::class, 'create'])->name('password.request');
+    Route::post('/lupa-password', [LupaPasswordController::class, 'store'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [LupaPasswordController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [LupaPasswordController::class, 'update'])->middleware('throttle:5,1')->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {

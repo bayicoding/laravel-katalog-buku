@@ -27,7 +27,8 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary">Login</button>
-                <p class="text-center mt-3 mb-0">Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
+                <p class="text-center mt-3 mb-1"><a href="{{ route('password.request') }}">Lupa password?</a></p>
+                <p class="text-center mb-0">Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
             </form>
         </div>
     </div>
