@@ -5,14 +5,26 @@ namespace App\Http\Controllers;
 use App\Http\Requests\BukuRequest;
 use App\Models\Buku;
 use App\Models\Kategori;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Storage;
 
 class BukuController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $daftarBuku = Buku::with('kategori')->latest('id')->paginate(5);
+        $kata = $request->query('kata');
+
+        $daftarBuku = Buku::with('kategori')
+            ->when($kata, function ($query) use ($kata) {
+                $query->where(function ($query) use ($kata) {
+                    $query->where('judul', 'like', "%{$kata}%")
+                        ->orWhere('penulis', 'like', "%{$kata}%");
+                });
+            })
+            ->latest('id')
+            ->paginate(5)
+            ->withQueryString();
 
         return view('buku.index', ['daftarBuku' => $daftarBuku]);
     }

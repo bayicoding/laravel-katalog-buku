@@ -10,6 +10,16 @@
         @endcan
     </div>
 
+    <form action="{{ route('buku.index') }}" method="GET" class="row g-2 mb-3">
+        <div class="col-md">
+            <input type="search" name="kata" value="{{ request('kata') }}" placeholder="Cari judul atau penulis" aria-label="Kata pencarian" class="form-control">
+        </div>
+        <div class="col-md-auto">
+            <button type="submit" class="btn btn-primary">Cari</button>
+            <a href="{{ route('buku.index') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+
     <div class="card shadow-sm">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
@@ -50,7 +60,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center text-secondary py-5">Belum ada buku. Yuk, tambahkan yang pertama!</td>
+                            <td colspan="5" class="text-center text-secondary py-5">Tidak ada buku yang cocok.</td>
                         </tr>
                     @endforelse
                 </tbody>
