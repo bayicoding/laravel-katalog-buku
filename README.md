@@ -1,11 +1,16 @@
-# Katalog Buku
+# Toko Buku
 
-Aplikasi katalog buku dengan login, peran admin, dan dashboard. Dibuat dengan Laravel 13, MySQL, dan Bootstrap 5. Ini project studi kasus dari seri buku **Laravel** oleh Bayi Coding, sampai **Level 2: Berjalan**.
+Aplikasi toko buku dengan keranjang, checkout, email, dan laporan penjualan. Dibuat dengan Laravel 13, MySQL, dan Bootstrap 5. Ini project studi kasus dari seri buku **Laravel** oleh Bayi Coding, sampai **Level 3: Berlari**.
 
 ![Daftar buku](docs/daftar-buku.png)
 
 ## Fitur
 
+- Keranjang dan checkout, dengan stok yang aman saat pembeli berebut
+- Status pesanan, dan pembatalan yang mengembalikan stok
+- Email pesanan lewat antrean, dengan lampiran invoice PDF
+- Lupa password, dan verifikasi email sebelum checkout
+- Laporan penjualan dengan grafik dan ekspor Excel
 - Daftar akun, login, logout, profil, dan ganti password
 - Peran admin dan pengunjung: hanya admin yang bisa mengubah data
 - Pencarian, filter kategori, dan pengurutan buku
@@ -17,15 +22,17 @@ Aplikasi katalog buku dengan login, peran admin, dan dashboard. Dibuat dengan La
 - Kategori buku dengan relasi One to Many
 - Validasi isian dengan pesan berbahasa Indonesia
 
-| Dashboard | Detail buku |
+| Laporan penjualan | Detail buku |
 | --- | --- |
-| ![Dashboard](docs/dashboard.png) | ![Detail buku](docs/detail-buku.png) |
+| ![Laporan penjualan](docs/laporan.png) | ![Detail buku](docs/detail-buku.png) |
 
 ## Yang dibutuhkan
 
 - PHP 8.3 atau lebih baru
 - Composer
 - MySQL
+- Ekstensi PHP `gd` dan `zip`, untuk Excel
+- [Mailpit](https://github.com/axllent/mailpit), untuk melihat email saat latihan (tidak wajib)
 
 ## Cara memasang
 
@@ -59,6 +66,14 @@ Aplikasi katalog buku dengan login, peran admin, dan dashboard. Dibuat dengan La
    php artisan serve
    ```
 
+6. Email dikirim lewat antrean. Jalankan di terminal lain:
+
+   ```bash
+   php artisan queue:listen
+   ```
+
+   Bawaannya email ditulis ke `storage/logs/laravel.log`. Untuk memakai Mailpit, isi `MAIL_MAILER=smtp` dan `MAIL_PORT=1025` di `.env`.
+
 ## Akun admin contoh
 
 Email `admin@example.com`, password `rahasia123`. Ganti passwordnya di halaman Profil sebelum aplikasi dibuka orang lain.
@@ -75,5 +90,6 @@ php artisan test
 | --- | --- |
 | `level-1` | Laravel Level 1: Merangkak |
 | `level-2` | Laravel Level 2: Berjalan |
+| `level-3` | Laravel Level 3: Berlari |
 
-> Aplikasi ini dibuat untuk belajar. Fitur lupa password dan verifikasi email belum ada.
+> Aplikasi ini dibuat untuk belajar. Pembayarannya masih transfer manual yang diperiksa admin.
