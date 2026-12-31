@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +31,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/keranjang/{buku}', [KeranjangController::class, 'store'])->name('keranjang.store');
     Route::put('/keranjang/{buku}', [KeranjangController::class, 'update'])->name('keranjang.update');
     Route::delete('/keranjang/{buku}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
+
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {

@@ -27,6 +27,7 @@
                             <li class="nav-item"><a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a></li>
                         @endif
                         <li class="nav-item"><a class="nav-link" href="{{ route('keranjang.index') }}">Keranjang <span class="badge text-bg-warning">{{ auth()->user()->keranjang()->sum('jumlah') }}</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('pesanan.index') }}">Pesanan Saya</a></li>
                         <li class="nav-item"><a class="nav-link me-md-2" href="{{ route('profil.edit') }}">Halo, {{ auth()->user()->name }}</a></li>
                         <li class="nav-item">
                             <form action="{{ route('logout') }}" method="POST">

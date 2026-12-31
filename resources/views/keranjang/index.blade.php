@@ -66,5 +66,9 @@
                 </table>
             </div>
         </div>
+
+        <div class="text-end mt-3">
+            <a href="{{ route('checkout.create') }}" class="btn btn-success">Lanjut ke checkout</a>
+        </div>
     @endif
 @endsection
